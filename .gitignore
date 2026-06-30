@@ -1,0 +1,15 @@
+# Auto-generated SQLite database (created on first boot / seed)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+*.swp
+.env
+.env.*

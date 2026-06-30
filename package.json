@@ -1,0 +1,15 @@
+{
+  "name": "siddha-truth-model",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Siddha Tridosha (Vatham/Pitham/Kapham) constitutional profiler bound to a real-time biometric Truth Model via Smart Ring / Apple Ring data structures.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite src/server.js",
+    "seed": "node --experimental-sqlite src/seed.js",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\" && node --experimental-sqlite src/seed.js"
+  }
+}

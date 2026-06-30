@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddha Truth Model · Tridosha Profiler</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">☀</span>
+      <div>
+        <h1>Siddha Truth Model</h1>
+        <p>Tridosha constitutional profiler · biometric reality binding</p>
+      </div>
+    </div>
+    <nav class="steps">
+      <button class="step is-active" data-step="intake">1 · Intake</button>
+      <button class="step" data-step="results" disabled>2 · Prakriti</button>
+      <button class="step" data-step="truth" disabled>3 · Truth Loop</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STEP 1 — INTAKE -->
+    <section id="view-intake" class="view is-active">
+      <div class="panel intro">
+        <h2>Subjective Matrix — Prakriti Baseline</h2>
+        <p>Answer all 17 questions honestly, choosing the option that has described you for <em>most of your life</em> (not just today). This establishes your innate constitution.</p>
+        <label class="field">
+          <span>Name</span>
+          <input id="userName" type="text" placeholder="e.g. Hariharan" autocomplete="off" />
+        </label>
+      </div>
+      <form id="quiz"></form>
+      <div class="quiz-actions">
+        <div id="progress" class="progress"><span class="bar"></span><em>0 / 17 answered</em></div>
+        <button id="submitBtn" class="btn primary" disabled>Compute Constitution →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 — RESULTS -->
+    <section id="view-results" class="view">
+      <div class="panel result-hero">
+        <div class="result-head">
+          <span class="muted">Constitutional Archetype (Prakriti)</span>
+          <h2 id="archetype">—</h2>
+          <p id="archetypeTa" class="ta">—</p>
+          <span id="classification" class="chip">—</span>
+        </div>
+        <div id="doshaBars" class="dosha-bars"></div>
+      </div>
+      <div class="grid-2">
+        <div class="panel" id="constitutionNarrative"></div>
+        <div class="panel" id="balanceMeta"></div>
+      </div>
+      <div class="view-actions">
+        <button class="btn ghost" data-goto="intake">← Retake</button>
+        <button class="btn primary" data-goto="truth">Bind Biometric Truth Model →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 — TRUTH LOOP -->
+    <section id="view-truth" class="view">
+      <div class="panel truth-control">
+        <div>
+          <h2>Objective Verification Loop — Vikriti</h2>
+          <p class="muted">Streaming live from a wearable ring data structure (HRV · RHR · Skin Temp · SpO₂ · Motion). The engine cross-verifies your live biology against your Prakriti baseline.</p>
+        </div>
+        <div class="controls">
+          <label class="field inline">
+            <span>Device</span>
+            <select id="device">
+              <option value="apple_ring">Apple Ring</option>
+              <option value="smart_ring" selected>Smart Ring</option>
+            </select>
+          </label>
+          <label class="field inline">
+            <span>Simulated physiology</span>
+            <select id="bias">
+              <option value="balanced">Balanced (Sama)</option>
+              <option value="vatha">Vatha-aggravated</option>
+              <option value="pitha">Pitha-aggravated</option>
+              <option value="kapha">Kapha-aggravated</option>
+              <option value="stress">Acute stress</option>
+            </select>
+          </label>
+          <button id="streamBtn" class="btn primary">▶ Start Stream</button>
+        </div>
+      </div>
+
+      <div class="grid-metrics">
+        <div class="metric-card"><span class="metric-label">HRV</span><span id="mHrv" class="metric-val">—</span><span class="unit">ms</span><svg class="spark" id="sparkHrv" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+        <div class="metric-card"><span class="metric-label">Resting HR</span><span id="mRhr" class="metric-val">—</span><span class="unit">bpm</span><svg class="spark" id="sparkRhr" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+        <div class="metric-card"><span class="metric-label">Skin Temp</span><span id="mTemp" class="metric-val">—</span><span class="unit">°C</span><svg class="spark" id="sparkTemp" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+        <div class="metric-card"><span class="metric-label">SpO₂</span><span id="mSpo2" class="metric-val">—</span><span class="unit">%</span><svg class="spark" id="sparkSpo2" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Truth Alignment</h3>
+          <div class="gauge"><div id="alignRing" class="align-ring"><span id="alignVal">—</span></div>
+            <div class="gauge-meta">
+              <p>Self-report vs. measured biology.</p>
+              <p id="verdict" class="verdict">Awaiting stream…</p>
+            </div>
+          </div>
+          <h3 class="mt">Live Vikriti Distribution</h3>
+          <div id="vikritiBars" class="dosha-bars compact"></div>
+        </div>
+        <div class="panel">
+          <h3>Imbalance Index</h3>
+          <div class="imbalance"><div class="imb-track"><span id="imbBar" class="imb-fill"></span></div><span id="imbVal" class="imb-val">—</span></div>
+          <h3 class="mt">Reconciliation Flags</h3>
+          <div id="flags" class="flags"><p class="muted">No anomalies detected.</p></div>
+        </div>
+      </div>
+      <div class="view-actions">
+        <button class="btn ghost" data-goto="results">← Back to Prakriti</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Educational / wellness modelling tool inspired by Siddha medicine. Not a medical diagnostic device.</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
